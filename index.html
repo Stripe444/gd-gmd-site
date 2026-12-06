@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GD → GMD Exporter</title>
+<meta name="description" content="Turn Geometry Dash levels into .gmd files, by level ID or from your save file. Runs in your browser.">
+<link rel="stylesheet" href="style.css">
+<script src="lib/pako.min.js"></script>
+</head>
+<body>
+<header>
+  <h1><span class="cube"></span>GD → <em>.gmd</em></h1>
+  <p class="tag">Turn Geometry Dash levels into .gmd files you can import with GDShare / Geode Level Import.</p>
+</header>
+
+<main>
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="online" role="tab">Online level ID</button>
+    <button class="tab" data-tab="save" role="tab">My save file</button>
+    <button class="tab" data-tab="string" role="tab">Level string</button>
+  </nav>
+
+  <!-- ONLINE -->
+  <section class="panel active" id="tab-online">
+    <label for="ids">Level ID(s)</label>
+    <div class="row">
+      <input id="ids" placeholder="e.g. 128  or  128, 55520, 4284013" autocomplete="off" inputmode="numeric">
+      <button id="fetchBtn" class="primary">Get .gmd</button>
+    </div>
+    <p class="hint">Separate several IDs with commas or spaces. Downloads go through <a href="https://gdbrowser.com" target="_blank" rel="noopener">GDBrowser</a> by default.</p>
+    <details>
+      <summary>Advanced: use your own proxy</summary>
+      <p class="hint">If GDBrowser is down or rate-limiting, deploy <code>worker.js</code> from this repo to Cloudflare Workers (free) and paste its URL here. It's saved in your browser.</p>
+      <input id="proxy" placeholder="https://your-worker.your-name.workers.dev">
+    </details>
+    <div id="onlineResults" class="results"></div>
+  </section>
+
+  <!-- SAVE FILE -->
+  <section class="panel" id="tab-save">
+    <div id="drop" class="drop">
+      <p><strong>Drop CCLocalLevels.dat here</strong> or click to choose it</p>
+      <p class="hint">Windows: <code>%LocalAppData%\GeometryDash\CCLocalLevels.dat</code><br>
+      Android (rooted): <code>/data/data/com.robtopx.geometryjump/CCLocalLevels.dat</code></p>
+      <input type="file" id="saveFile" accept=".dat,.xml,.plist" hidden>
+    </div>
+    <p class="hint">The file is read on your device and never uploaded. macOS save files are encrypted differently and aren't supported yet.</p>
+    <div id="saveToolbar" class="toolbar" hidden>
+      <input id="filter" placeholder="Filter levels…">
+      <button id="dlAll">Download all (.zip)</button>
+    </div>
+    <div id="saveResults" class="results"></div>
+  </section>
+
+  <!-- RAW STRING -->
+  <section class="panel" id="tab-string">
+    <label for="lname">Level name</label>
+    <input id="lname" placeholder="My Level">
+    <label for="lstring">Level string</label>
+    <textarea id="lstring" rows="6" placeholder="Paste a compressed (H4sI…) or raw (kS38,…) level string"></textarea>
+    <button id="strBtn" class="primary">Make .gmd</button>
+    <div id="strResults" class="results"></div>
+  </section>
+</main>
+
+<footer>
+  Not affiliated with RobTop Games. Only download levels you have permission to use, and credit the creators.
+</footer>
+
+<script src="lib/fflate.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
